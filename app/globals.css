@@ -379,3 +379,30 @@ details[open] .faq-body {
     height: 34px;
   }
 }
+
+/* ───────────── Phones ───────────── */
+@media (max-width: 639px) {
+  /* Wrap code instead of clipping it; continuation lines hang after the line number */
+  .shiki-wrap pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+    padding: 12px;
+  }
+  .shiki-wrap code {
+    display: flex;
+    flex-direction: column;
+  }
+  .shiki-wrap .line {
+    min-height: 1.7em;
+    padding-left: 3.5ch;
+    text-indent: -3.5ch;
+  }
+  /* Trailing alignment comments only make sense on wide screens */
+  .shiki-wrap span[style*="--shiki-token-comment"] {
+    display: none;
+  }
+  .pane-section {
+    padding-block: 3.25rem;
+  }
+}

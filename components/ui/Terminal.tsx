@@ -95,14 +95,14 @@ export function Terminal({
             {done ? "Replay" : runLabel}
           </button>
         }
-        bodyClassName="min-h-[248px] px-4 py-3.5"
+        bodyClassName="min-h-[248px] px-3 py-3 sm:px-4 sm:py-3.5"
       >
-        <div className="t-code" role="log" aria-live="polite" aria-busy={running}>
+        <div className="t-code text-[11px] sm:text-[12px]" role="log" aria-live="polite" aria-busy={running}>
           <div className="text-term-fg">
             <span className="text-term-teal">~/agents</span> <span className="text-term-violet">$</span> {command}
           </div>
           {lines.slice(0, shown).map((line, i) => (
-            <div key={`${run}-${i}`} className={cn("anim-line-in whitespace-pre", toneClass[line.tone ?? "default"])}>
+            <div key={`${run}-${i}`} className={cn("anim-line-in whitespace-pre-wrap [overflow-wrap:anywhere] sm:whitespace-pre", toneClass[line.tone ?? "default"])}>
               {line.text}
             </div>
           ))}

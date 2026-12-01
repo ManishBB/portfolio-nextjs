@@ -59,7 +59,8 @@ export const nav = [
 /* ───────────────────────── Hero (left pane) ───────────────────────── */
 
 export const hero = {
-  eyebrow: "Manish Bhamare · Full Stack & AI Engineer · Pune, India",
+  eyebrowName: "Manish Bhamare",
+  eyebrow: "Full Stack & AI Engineer · Pune, India",
   h1: "I build web platforms and AI agents that ship.",
   description:
     "4+ years turning ideas into production systems — multi-agent apps on AWS Bedrock & LangGraph, backed by Node.js, NestJS, Python and React. I work with product teams and take on freelance projects.",

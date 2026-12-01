@@ -49,20 +49,27 @@ export function ExperienceTrace() {
                   onClick={() => setOpen(isOpen ? null : c.company)}
                   className={cn(COLS, "w-full px-4 py-3 text-left hover:bg-muted")}
                 >
-                  <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                    <ChevronRight
-                      aria-hidden
-                      className={cn("size-3 shrink-0 text-term-muted transition-transform", isOpen && "rotate-90")}
-                    />
-                    <span className="text-term-fg">{c.company}</span>
-                    <span className="text-term-muted">· {c.role}</span>
-                    <Badge tone={tagTone[c.tag]}>{c.tag}</Badge>
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                      <ChevronRight
+                        aria-hidden
+                        className={cn("size-3 shrink-0 text-term-muted transition-transform", isOpen && "rotate-90")}
+                      />
+                      <span className="text-term-fg">{c.company}</span>
+                      <span className="hidden text-term-muted sm:inline">· {c.role}</span>
+                      <Badge tone={tagTone[c.tag]}>{c.tag}</Badge>
+                    </span>
+                    <span className="pl-5 text-[11px] text-term-muted sm:hidden">
+                      {c.role} · <span className="text-term-ok">{c.metric}</span>
+                    </span>
                   </span>
                   <span className="hidden text-term-ok sm:block">{c.metric}</span>
-                  <span className="text-right text-[11px] text-term-muted">{c.dates}</span>
+                  <span className="self-start whitespace-nowrap pt-px text-right text-[11px] text-term-muted sm:self-auto sm:pt-0">
+                    {c.dates}
+                  </span>
                 </button>
                 {isOpen && (
-                  <ul id={panelId} className="pb-3 pl-4 pr-4">
+                  <ul id={panelId} className="pb-3 pl-3 pr-4 sm:pl-4">
                     {c.highlights.map((h, hi) => (
                       <li
                         key={h}
