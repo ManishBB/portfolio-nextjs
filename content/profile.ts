@@ -8,7 +8,7 @@ export const site = {
   url: "https://manishbb.vercel.app",
   title: "Manish Bhamare — Full Stack & AI Engineer",
   description:
-    "Manish Bhamare is a Full Stack & AI Engineer with 4+ years building scalable web platforms and production GenAI systems — multi-agent apps on AWS Bedrock & LangGraph, RAG pipelines, Node.js, NestJS, Python, FastAPI and React.",
+    "Manish Bhamare is a Full Stack & AI Engineer in Pune, India, building scalable web platforms and production GenAI systems — multi-agent apps on AWS Bedrock & LangGraph, RAG pipelines, Node.js, NestJS, Python, FastAPI and React. Open to freelance projects and collaborations.",
   keywords: [
     "Manish Bhamare",
     "Full Stack Engineer",
@@ -25,6 +25,7 @@ export const site = {
     "React",
     "Next.js",
     "Pune",
+    "Freelance developer",
   ],
 };
 
@@ -58,54 +59,56 @@ export const nav = [
 /* ───────────────────────── Hero (left pane) ───────────────────────── */
 
 export const hero = {
-  h1: "Full Stack & AI Engineer",
+  eyebrow: "Manish Bhamare · Full Stack & AI Engineer · Pune, India",
+  h1: "I build web platforms and AI agents that ship.",
   description:
-    "4+ years building scalable web platforms and production GenAI systems — multi-agent apps on AWS Bedrock & LangGraph, backed by Node.js, NestJS, Python and React.",
-  primaryCta: "Hire me",
+    "4+ years turning ideas into production systems — multi-agent apps on AWS Bedrock & LangGraph, backed by Node.js, NestJS, Python and React. I work with product teams and take on freelance projects.",
+  primaryCta: "Get in touch",
   secondaryCta: "View resume",
-  availability: "Immediate joiner · Open to Full Stack / Backend / AI roles",
+  availability: "Open to freelance projects, collaborations & full-time roles",
+  contactSubject: "Hello from your portfolio",
 };
 
 export const stats = [
-  "4+ years shipping production systems",
-  "3 production AI agents live for Accor",
+  "4+ years building production systems",
+  "Multi-agent systems live on AWS Bedrock",
   "Up to 70% faster systems",
   "40–50% faster queries",
   "AWS AI Practitioner · AZ-900",
+  "Freelance & full-time",
 ];
 
-/** 20 entries → 5×4 grid. `icon` is a simple-icons slug; omit it to render a text mark. */
-export const logoWall: { name: string; icon?: string }[] = [
-  { name: "Node.js", icon: "nodedotjs" },
-  { name: "NestJS", icon: "nestjs" },
-  { name: "Python", icon: "python" },
-  { name: "FastAPI", icon: "fastapi" },
-  { name: "React", icon: "react" },
-  { name: "Next.js", icon: "nextdotjs" },
-  { name: "TypeScript", icon: "typescript" },
-  { name: "LangChain", icon: "langchain" },
-  { name: "LangGraph", icon: "langgraph" },
-  { name: "AWS" },
-  { name: "Bedrock" },
-  { name: "PostgreSQL", icon: "postgresql" },
-  { name: "Redis", icon: "redis" },
-  { name: "Kafka", icon: "apachekafka" },
-  { name: "Docker", icon: "docker" },
-  { name: "Terraform", icon: "terraform" },
-  { name: "MongoDB", icon: "mongodb" },
-  { name: "Pinecone" },
-  { name: "OpenAI" },
-  { name: "Supabase", icon: "supabase" },
+/** 20 entries → 5×4 grid. Names must match keys in lib/techIcons.ts. */
+export const logoWall = [
+  "Node.js",
+  "NestJS",
+  "Python",
+  "FastAPI",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "LangChain",
+  "LangGraph",
+  "AWS",
+  "Bedrock",
+  "PostgreSQL",
+  "Redis",
+  "Kafka",
+  "Docker",
+  "Terraform",
+  "MongoDB",
+  "Pinecone",
+  "OpenAI",
+  "Supabase",
 ];
-
 /* ───────────────────────── Right-pane sections ───────────────────────── */
 
 export const agentsSection = {
   id: "agents",
   title: "Agents in production.",
   description:
-    "I own 3 of the 10 production agents in Accor's AI Agent Store — from graph design and orchestration to evaluation and rollout on AWS Bedrock.",
-  filename: "accor_agent.py",
+    "I design, orchestrate, evaluate and ship multi-agent systems on AWS Bedrock and LangGraph — from the first graph sketch to real production traffic.",
+  filename: "agent_graph.py",
   code: `from langgraph.graph import StateGraph, END
 from agents import planner, retriever, actor, judge
 
@@ -126,7 +129,7 @@ graph.add_edge("evaluate", END)
 
 agent = graph.compile(checkpointer=memory)`,
   terminalTitle: "zsh — deploy",
-  command: "deploy accor-agent-store --agents 3/10",
+  command: "deploy agent-platform --env prod",
   runLabel: "Run",
   lines: [
     { text: "→ resolving graph: plan → retrieve → act → evaluate", tone: "muted", delay: 380 },
@@ -134,10 +137,10 @@ agent = graph.compile(checkpointer=memory)`,
     { text: "→ running eval suite · 214 cases", tone: "info", delay: 650 },
     { text: "  ✓ faithfulness 0.94   ✓ answer relevancy 0.91", tone: "ok", delay: 520 },
     { text: "  ! 2 cases flagged by guardrails → routed to review", tone: "warn", delay: 480 },
-    { text: "→ portal-assistant      [RAG]    healthy", tone: "default", delay: 360 },
-    { text: "→ email-triage          [LLM]    healthy", tone: "default", delay: 300 },
-    { text: "→ agent-3               [AGENT]  healthy", tone: "default", delay: 300 },
-    { text: "✓ 3/10 agents live in production", tone: "ok", delay: 600 },
+    { text: "→ assistant             [RAG]    healthy", tone: "default", delay: 360 },
+    { text: "→ triage                [LLM]    healthy", tone: "default", delay: 300 },
+    { text: "→ orchestrator          [AGENT]  healthy", tone: "default", delay: 300 },
+    { text: "✓ 3 agents live in production", tone: "ok", delay: 600 },
   ],
 } as const;
 
@@ -156,7 +159,7 @@ export const capabilitiesSection = {
     {
       glyph: "scan",
       title: "Multimodal RAG",
-      body: "Text, tables and screenshots indexed in ChromaDB and Pinecone; retrieval tuned on real portal and legal documents.",
+      body: "Text, tables and screenshots indexed in ChromaDB and Pinecone; retrieval tuned on real enterprise and legal documents.",
       meta: "RAG",
     },
     {
@@ -172,7 +175,7 @@ export const architectureSection = {
   id: "systems",
   title: "Systems I design.",
   description:
-    "The shapes I reach for most — drawn small. Each one has shipped to production at least once.",
+    "The shapes I reach for most — drawn small. Bring me one of these and we'll get along fine.",
   cards: [
     {
       diagram: "dag",
@@ -191,97 +194,79 @@ export const architectureSection = {
     },
     {
       diagram: "fork",
-      title: "Payments orchestration (Optty)",
-      body: "Analysis of a routing layer that forks each payment to the best provider by region, cost and health.",
+      title: "Payments orchestration",
+      body: "Routing layers that fork each payment to the best provider by region, cost and health — plus Stripe billing and RBAC.",
     },
   ],
 } as const;
 
-export type TraceBadge = "ROLE" | "AGENT" | "RAG" | "LLM" | "PIPELINE" | "DB" | "API";
+export type OrgTag = "GenAI" | "AI SaaS" | "SaaS" | "E-commerce";
 
 export const experienceSection = {
   id: "work",
-  title: "Work, traced.",
+  title: "Where I've worked.",
   description:
-    "Four roles, rendered the way I debug agents: as a trace. Click a span to expand it.",
+    "Four teams, four very different problems — rendered the way I debug agents: as a trace. Open an organisation to see what I worked on.",
   companies: [
     {
       company: "ITC Infotech",
       role: "Developer",
       dates: "Jun 2026 – now",
-      spans: [
-        {
-          name: "Accor Agent Store",
-          badge: "AGENT",
-          metric: "3/10 agents",
-          detail:
-            "Built 3 of the 10 production agents in Accor's AI Agent Store on AWS Bedrock + LangGraph — design → orchestration → evaluation → production.",
-        },
-        {
-          name: "Portal Assistant",
-          badge: "RAG",
-          metric: "multimodal",
-          detail:
-            "Centralized AI assistant for internal portals (LangGraph, ChromaDB, multimodal RAG) with agentic actions: navigate, raise tickets, run org operations.",
-        },
-        {
-          name: "Email Triage",
-          badge: "LLM",
-          metric: "auto-drafts",
-          detail:
-            "Intelligent email triage that categorizes, labels, prioritizes and drafts replies. Also analysed Optty's payment orchestration platform.",
-        },
+      tag: "GenAI",
+      metric: "agents · RAG",
+      highlights: [
+        "Design, orchestrate, evaluate and ship production AI agents on AWS Bedrock and LangGraph.",
+        "Built a centralised AI assistant for internal portals with LangGraph, ChromaDB and multimodal RAG, including agentic actions like navigation, ticketing and org operations.",
+        "Built an intelligent email-triage system that categorises, labels, prioritises and drafts replies.",
+        "Analysed the architecture of a payment-orchestration platform.",
       ],
     },
     {
       company: "TexAu",
       role: "Software Engineer",
       dates: "Jul 2025 – May 2026",
-      spans: [
-        {
-          name: "gen.visalaw.ai",
-          badge: "PIPELINE",
-          metric: "latency −40%",
-          detail:
-            "Microservices for AI legal-document automation (NestJS, FastAPI, Celery, Supabase, AWS). LangChain + Pinecone pipelines for chat, summarization, translation and private GPT. Public APIs, Next.js v1→v2 (+25% perf), Stripe + RBAC, Terraform/Docker/CI/CD/Sentry — through a $1.6M fundraising phase.",
-        },
+      tag: "AI SaaS",
+      metric: "latency −40%",
+      highlights: [
+        "Architected microservices for AI-driven legal-document automation with NestJS, FastAPI, Celery, Supabase and AWS.",
+        "Built LangChain + Pinecone pipelines for chat, summarisation, translation and private GPT.",
+        "Cut document-processing latency 35–40% through Celery orchestration, Redis caching and API refactors.",
+        "Shipped public APIs, a Next.js v1 → v2 revamp (+25% performance), Stripe billing and RBAC.",
+        "Ran infrastructure with Terraform, Docker, CI/CD and Sentry through a $1.6M fundraising phase.",
       ],
     },
     {
       company: "ZYKRR Technologies",
       role: "Software Engineer",
       dates: "Jun 2024 – Jun 2025",
-      spans: [
-        {
-          name: "CX Analytics",
-          badge: "DB",
-          metric: "queries −50%",
-          detail:
-            "NPS/CSAT customer-experience platform. Up to 70% performance gains, materialized views cutting query time 40–50%, Call Analytics POC, AWS migration + CI/CD, Salesforce/SFTP integrations, +30% scalability for the US revamp.",
-        },
+      tag: "SaaS",
+      metric: "perf +70%",
+      highlights: [
+        "Built a customer-experience platform on NPS and CSAT frameworks with real-time analytics.",
+        "Improved production performance by up to 70%; a materialized-view strategy cut query time 40–50%.",
+        "Led a Call Analytics proof of concept and an AWS migration with automated CI/CD.",
+        "Delivered Salesforce, SFTP and rule-engine integrations, and +30% scalability for the US revamp.",
       ],
     },
     {
       company: "Box Ventures",
       role: "Full Stack Developer",
       dates: "Oct 2022 – May 2024",
-      spans: [
-        {
-          name: "E-commerce",
-          badge: "API",
-          metric: "txn +35%",
-          detail:
-            "E-commerce platform with 35% faster transactions, a CRM with real-time tracking (−30% latency), and CI/CD that cut release cycles 45% at 99.9% uptime.",
-        },
+      tag: "E-commerce",
+      metric: "releases −45%",
+      highlights: [
+        "Optimised an e-commerce platform for 35% faster transaction processing.",
+        "Built a CRM with real-time order tracking, cutting data-retrieval latency by 30%.",
+        "Automated CI/CD, reducing release cycles 45% while keeping 99.9% uptime.",
       ],
     },
-  ],
+  ] as { company: string; role: string; dates: string; tag: OrgTag; metric: string; highlights: string[] }[],
   footer: {
-    label: "Career score",
-    value: "4+ yrs · 4/4 roles shipped",
-    badge: "HIRED",
+    label: "Status",
+    value: "4+ yrs · 4 teams · freelance & full-time",
+    badge: "OPEN",
   },
-} as const;
+};
 
 export const projectsSection = {
   id: "projects",
@@ -356,15 +341,15 @@ export const recognition = {
 
 export const faq = {
   title: "Ah yes, FAQs.",
-  description: "The questions recruiters ask me most, answered up front.",
+  description: "The things people usually ask before we work together.",
   items: [
     {
-      q: "What's your notice period?",
-      a: "None — I'm an immediate joiner and can start as soon as we agree on an offer.",
+      q: "Do you take freelance projects?",
+      a: "Yes — MVPs, AI features and agents, backend and performance work, or a second pair of hands on an existing codebase. Tell me what you're building and I'll reply within a day.",
     },
     {
-      q: "Are you open to remote work or relocation?",
-      a: "Yes to both. I'm based in Pune and happy to work remotely or relocate for the right role.",
+      q: "Where are you based? Do you work remotely?",
+      a: "I'm in Pune, India, and work remotely with teams across time zones. I'm also open to full-time roles, remote or with relocation.",
     },
     {
       q: "What's your strongest stack?",
@@ -372,20 +357,20 @@ export const faq = {
     },
     {
       q: "Do you do frontend too?",
-      a: "Yes. I've shipped React and Next.js apps end to end — including a Next.js v1 → v2 rewrite that made the product 25% faster — with Zustand, Tailwind and shadcn/ui.",
+      a: "Yes. I've shipped React and Next.js apps end to end — including a v1 → v2 rewrite that made the product 25% faster — with Zustand, Tailwind and shadcn/ui.",
     },
     {
-      q: "What AI work is actually in production?",
-      a: "Three agents in Accor's AI Agent Store, a multimodal-RAG assistant for internal portals, an email-triage system, and the LangChain + Pinecone pipelines behind gen.visalaw.ai.",
+      q: "What AI work have you shipped?",
+      a: "Production agents on AWS Bedrock and LangGraph, a multimodal-RAG assistant for internal portals, an email-triage system, and LangChain + Pinecone pipelines for document chat, summarisation and translation.",
     },
   ],
 };
 
 export const finalCta = {
-  title: "This is the part where you hire me :)",
+  title: "This is the part where we build something :)",
   description:
-    "Full Stack, Backend or AI/GenAI Engineer — remote or relocation. I reply to every email within a day.",
-  primary: "Email me",
+    "A project, a role, an idea or just a question — freelance or full-time, my inbox is open. I reply to every email within a day.",
+  primary: "Say hello",
 };
 
 export const footer = {

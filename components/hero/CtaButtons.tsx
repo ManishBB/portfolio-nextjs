@@ -5,15 +5,15 @@ import { hero, person } from "@/content/profile";
 import { Button } from "@/components/ui/Button";
 import { Kbd } from "@/components/ui/Kbd";
 
-export const HIRE_HREF = `mailto:${person.email}?subject=${encodeURIComponent("Let's talk about a role")}`;
+export const CONTACT_HREF = `mailto:${person.email}?subject=${encodeURIComponent(hero.contactSubject)}`;
 
-/** Primary + secondary CTAs. ⌘/Ctrl + Enter anywhere on the page triggers "Hire me". */
+/** Primary + secondary CTAs. ⌘/Ctrl + Enter anywhere on the page opens a new email (spec §11.7). */
 export function CtaButtons() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
         e.preventDefault();
-        window.location.href = HIRE_HREF;
+        window.location.href = CONTACT_HREF;
       }
     };
     window.addEventListener("keydown", onKey);
@@ -23,7 +23,7 @@ export function CtaButtons() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button
-        href={HIRE_HREF}
+        href={CONTACT_HREF}
         variant="inverse"
         arrow
         aria-keyshortcuts="Meta+Enter Control+Enter"

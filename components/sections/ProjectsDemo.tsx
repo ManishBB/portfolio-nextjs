@@ -6,7 +6,7 @@ import { projectsSection as s } from "@/content/profile";
 import { InView } from "@/components/ui/InView";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Panel } from "@/components/ui/Panel";
-import { Badge } from "@/components/ui/Badge";
+import { TechLogo } from "@/components/ui/TechLogo";
 import { useInView } from "@/lib/useInView";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -85,7 +85,13 @@ export function ProjectsDemo() {
                   <p className="t-body text-[13px]">{p.body}</p>
                   <div className="mt-auto flex flex-wrap gap-1">
                     {p.stack.map((t) => (
-                      <Badge key={t}>{t}</Badge>
+                      <span
+                        key={t}
+                        className="inline-flex items-center gap-1 border border-line px-1.5 py-0.5 font-mono text-[10.5px] text-fg-muted"
+                      >
+                        <TechLogo name={t} size={12} />
+                        {t}
+                      </span>
                     ))}
                   </div>
                 </article>

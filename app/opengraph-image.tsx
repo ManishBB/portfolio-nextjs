@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { hero, person, stats } from "@/content/profile";
 import { MASCOT_BODY, MASCOT_LEGS_A, toPixels } from "@/lib/mascot";
 
-export const alt = `${person.name} — ${hero.h1}`;
+export const alt = `${person.name} — ${person.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,11 +27,11 @@ export default function Image() {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 20, color: "rgba(199,199,199,0.8)" }}>
               <div style={{ width: 10, height: 10, background: "#16a34a" }} />
-              Immediate joiner · {person.location}
+              Open to freelance & collaborations · {person.location}
             </div>
           </div>
           <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: 56, gap: 28 }}>
-            <div style={{ fontSize: 68, fontWeight: 500, letterSpacing: -2.5, lineHeight: 1.02 }}>{hero.h1}</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}><div style={{ fontSize: 22, color: "#a78bfa" }}>{person.role}</div><div style={{ fontSize: 54, fontWeight: 500, letterSpacing: -2, lineHeight: 1.05 }}>{hero.h1}</div></div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 22, color: "rgba(199,199,199,0.8)" }}>
               {stats.slice(0, 3).map((s) => (
                 <div key={s} style={{ display: "flex", alignItems: "center", gap: 12 }}>

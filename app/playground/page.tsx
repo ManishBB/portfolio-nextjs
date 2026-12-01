@@ -43,7 +43,7 @@ export default function Playground() {
       </Row>
       <Row title="Button">
         <Button variant="inverse" arrow trailing={<Kbd className="ml-1">⌘ ↵</Kbd>}>
-          Hire me
+          Get in touch
         </Button>
         <Button variant="outline">View resume</Button>
         <Button variant="ghost">Ghost</Button>
