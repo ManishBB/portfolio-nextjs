@@ -1,0 +1,381 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── Design tokens (§3) ───────────── */
+:root {
+  /* LIGHT */
+  --bg: #ffffff;
+  --bg-inverse: #000000;
+  --fg: #171717;
+  --fg-muted: rgba(64, 64, 64, 0.8);
+  --card: #fafafa;
+  --muted: #f2f2f2;
+  --popover: #ffffff;
+  --border: rgba(102, 102, 102, 0.2);
+  --border-hover: color-mix(in oklch, var(--fg) 25%, transparent);
+  --accent: #6965e6;
+  --accent-2: #a78bfa;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --danger: #e11d48;
+  --info: #0284c7;
+  --header-h: 56px;
+  --fade: linear-gradient(#f7f7f7, #ffffff);
+
+  /* Terminal palette — deeper tones so it reads on a light card */
+  --term-bg: #f6f6f6;
+  --term-fg: #262626;
+  --term-muted: #737373;
+  --term-ok: #15803d;
+  --term-warn: #b45309;
+  --term-info: #0369a1;
+  --term-teal: #0f766e;
+  --term-violet: #6d28d9;
+  --term-red: #ff5f57;
+  --term-yellow: #febc2e;
+  --term-green: #28c840;
+
+  /* Pixel mascot */
+  --mascot-body: var(--accent);
+  --mascot-light: var(--accent-2);
+  --mascot-screen: #1b1a2e;
+  --mascot-eye: #86efac;
+}
+
+.dark {
+  /* DARK (default) */
+  --bg: #121212;
+  --bg-inverse: #ffffff;
+  --fg: #ebebeb;
+  --fg-muted: rgba(199, 199, 199, 0.8);
+  --card: #1a1a1a;
+  --muted: #212121;
+  --popover: #1c1c1c;
+  --border: rgba(102, 102, 102, 0.2);
+  --prose: #d6d6d6;
+  --prose-bg: #1f1f1f;
+  --fade: linear-gradient(#1f1f1f, #121212);
+
+  --term-bg: #161616;
+  --term-fg: #d6d6d6;
+  --term-muted: #8a8a8a;
+  --term-ok: #86efac;
+  --term-warn: #fcd34d;
+  --term-info: #7dd3fc;
+  --term-teal: #5eead4;
+  --term-violet: #a78bfa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-inverse: var(--bg-inverse);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-popover: var(--popover);
+  --color-line: var(--border);
+  --color-line-hover: var(--border-hover);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-term: var(--term-bg);
+  --color-term-fg: var(--term-fg);
+  --color-term-muted: var(--term-muted);
+  --color-term-ok: var(--term-ok);
+  --color-term-warn: var(--term-warn);
+  --color-term-info: var(--term-info);
+  --color-term-teal: var(--term-teal);
+  --color-term-violet: var(--term-violet);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, "JetBrains Mono", monospace;
+  --font-display: var(--font-space-grotesk), var(--font-geist-sans), sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+/* ───────────── Base ───────────── */
+* {
+  border-radius: 0 !important; /* §3: radius 0 everywhere */
+}
+
+*,
+::before,
+::after {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+html:not(.dark) {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--accent) 35%, transparent);
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    opacity 0.16s ease,
+    transform 0.2s var(--ease-ui);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg-muted);
+  outline-offset: 4px;
+}
+
+}
+
+@layer components {
+/* Typography roles (§4) */
+.t-h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(31px, 4.2vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-size: 22.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.t-h3 {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.t-body {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.t-ui {
+  font-size: 13px;
+  font-weight: 500;
+}
+.t-label {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.t-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Hairline grid trick: gap 1px on a border-coloured background */
+.hairline-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+}
+.hairline-grid > * {
+  background: var(--bg);
+}
+
+/* Shared max-width shell: draws the outer blueprint rails */
+.shell {
+  max-width: 1440px;
+  margin-inline: auto;
+  border-inline: 1px solid var(--border);
+}
+
+}
+
+/* ───────────── Sticky split stage (§5.2) ───────────── */
+.stage {
+  --hero-h: calc(100dvh - var(--header-h));
+  position: relative;
+  min-height: calc(var(--hero-h) + var(--right-scroll-range, 0px));
+}
+.stageRightRail {
+  position: absolute;
+  inset: 0 0 0 40%;
+  border-left: 1px solid var(--border);
+  pointer-events: none;
+}
+.frame {
+  position: sticky;
+  top: var(--header-h);
+  height: var(--hero-h);
+  display: grid;
+  grid-template-columns: 40% 60%;
+  overflow: hidden;
+  z-index: 1;
+}
+.leftPane {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.rightPane {
+  overflow: hidden;
+  min-width: 0;
+}
+.rightPaneContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 2rem;
+}
+@media (max-width: 1023px) {
+  .frame {
+    grid-template-columns: 1fr;
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .stage {
+    min-height: auto;
+  }
+  .stageRightRail {
+    display: none;
+  }
+  .rightPane {
+    overflow: visible;
+    border-top: 1px solid var(--border);
+  }
+  .rightPaneContent {
+    padding: 0 1.25rem;
+  }
+}
+
+/* Right-pane section rhythm */
+.pane-section {
+  max-width: 46rem;
+  width: 100%;
+  margin-inline: auto;
+  padding-block: 6rem;
+}
+.pane-section + .pane-section {
+  border-top: 1px dashed var(--border);
+}
+@media (max-width: 1023px) {
+  .pane-section {
+    padding-block: 4rem;
+  }
+}
+
+/* Pause looping animations while a section is off-screen (§7 trigger strategy) */
+[data-inview="false"] *,
+[data-inview="false"] *::before,
+[data-inview="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Native <details> accordion */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+details[open] .faq-body {
+  animation: line-in 0.22s ease-out;
+}
+
+/* Shiki (css-variables theme) → terminal palette */
+.shiki-wrap {
+  --shiki-foreground: var(--term-fg);
+  --shiki-background: transparent;
+  --shiki-token-constant: var(--term-teal);
+  --shiki-token-string: var(--term-ok);
+  --shiki-token-comment: var(--term-muted);
+  --shiki-token-keyword: var(--term-violet);
+  --shiki-token-parameter: var(--term-warn);
+  --shiki-token-function: var(--term-info);
+  --shiki-token-string-expression: var(--term-ok);
+  --shiki-token-punctuation: var(--term-muted);
+  --shiki-token-link: var(--term-info);
+}
+.shiki-wrap pre {
+  background: transparent !important;
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  tab-size: 4;
+}
+.shiki-wrap code {
+  counter-reset: line;
+}
+.shiki-wrap .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.5ch;
+  text-align: right;
+  color: var(--term-muted);
+  opacity: 0.5;
+}
+
+/* Scrollbars inside panels */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Short desktop viewports: keep the sticky left pane fully visible */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .hero-top {
+    padding-block: 1.5rem;
+    gap: 1.25rem;
+  }
+  .logo-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 1024px) and (max-height: 600px) {
+  .logo-cell {
+    height: 34px;
+  }
+}
