@@ -225,7 +225,7 @@ export const experienceSection = {
     {
       company: "TexAu",
       role: "Software Engineer",
-      dates: "Jul 2025 – May 2026",
+      dates: "Jul 2025 – Apr 2026",
       tag: "AI SaaS",
       metric: "latency −40%",
       highlights: [
